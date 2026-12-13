@@ -134,7 +134,31 @@ map.setView([y, x], zoom)
 
 ## 開発
 
-Node.js 24 で npm ci、npm run dev の順に実行します。npm test は Google Chrome を使った動作確認です。npm run build で生成した dist を GitHub Pages の gh-pages ブランチに配置します。
+Node.js 24 と Google Chrome を使用します。整形済みデータが含まれるので、画面を開くだけなら Python は不要です。
+
+```sh
+git clone https://github.com/kumi0708/public-toilet-map.git
+cd public-toilet-map
+npm ci
+npm run dev
+```
+
+表示された URL を開きます。別のターミナルでプロジェクトのディレクトリから次のコマンドを実行できます。
+
+```sh
+npm test       # Chrome で地域選択、検索、保存、スマホ幅の操作を確認
+npm run build  # 静的ファイルを dist/ に出力
+```
+
+### GitHub Pages への公開
+
+ソースは `main`、配信先は `gh-pages` ブランチのルートです。公開時は `dist/` の中身を配信先に配置します。`main` の変更だけでは配信ファイルは更新されません。`vite build --base=./` と相対パスの `fetch('./osm.json')` により、リポジトリ名を含む URL でもデータを読み込めます。
+
+公開後は次のコマンドで配信先を確認できます。
+
+```sh
+SITE_URL=https://kumi0708.github.io/public-toilet-map/ npm test
+```
 
 ## データ更新
 
